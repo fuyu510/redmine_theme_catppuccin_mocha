@@ -1,0 +1,75 @@
+//
+// Progress bar
+// --------------------------------------------------
+
+table.progress {
+  width: 80px;
+  margin-top: 3px;
+  margin-right: 5px;
+  float: left;
+  empty-cells: show;
+  border: 0 none;
+
+  .version-overview & {
+    width: 40em;
+  }
+
+  td.done_ratio & {
+    margin-right: auto;
+    margin-left: auto;
+    float: none;
+  }
+
+  tr {
+    background: transparent !important; // stylelint-disable-line declaration-no-important
+  }
+
+  td {
+    height: $progress-height;
+    padding: 0;
+    border: 0 none;
+
+    &:first-child {
+      border-top-left-radius: $progress-height * .5;
+      border-bottom-left-radius: $progress-height * .5;
+    }
+
+    &:last-child {
+      border-top-right-radius: $progress-height * .5;
+      border-bottom-right-radius: $progress-height * .5;
+    }
+
+    &.done {
+      background: linear-gradient(135deg, $progress-bar-bg, lighten($progress-bar-bg, 8%)) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    &.closed {
+      background: linear-gradient(135deg, $progress-bar-success-bg, lighten($progress-bar-success-bg, 8%)) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    &.todo {
+      background-color: rgba($ctp-surface2, .4) !important; // stylelint-disable-line declaration-no-important
+    }
+  }
+
+  .issue & td {
+    padding: 0;
+  }
+
+  .context-menu-selection & td.todo {
+    mix-blend-mode: screen;
+  }
+}
+
+p {
+  &.percent {
+    margin-bottom: 0;
+    font-size: $font-size-small;
+  }
+
+  &.progress-info {
+    clear: left;
+    color: $gray-700;
+    font-size: 80%;
+  }
+}

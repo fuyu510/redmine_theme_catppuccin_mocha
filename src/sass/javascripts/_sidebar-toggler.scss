@@ -1,0 +1,108 @@
+@if $enable-sidebar-toggler {
+  #main {
+    // Fix full screen view for dashboard plugin
+    // https://github.com/jgraichen/redmine_dashboard
+    @at-root .controller-rdb_taskboard & {
+      position: static;
+    }
+  }
+
+  // Default: collapsed via CSS to prevent FOUC (flash of uncollapsed sidebar).
+  // JS adds .sidebar-shown if the user previously chose to keep it open.
+  #sidebar {
+    @if $sidebar-position == "left" {
+      margin-left: -$sidebar-width;
+    } @else {
+      margin-right: -$sidebar-width;
+    }
+
+    // Transitions are enabled only after JS init (.sidebar-ready)
+    // so the initial show/hide is instant.
+    &.sidebar-ready {
+      @if $fixed-layout {
+        will-change: margin, opacity;
+        transition: margin .5s, opacity .5s;
+        opacity: 1;
+      } @else {
+        will-change: margin;
+        transition: margin .5s;
+      }
+    }
+
+    &.sidebar-shown {
+      @if $sidebar-position == "left" {
+        margin-left: 0;
+      } @else {
+        margin-right: 0;
+      }
+
+      @if $fixed-layout {
+        opacity: 1;
+      }
+    }
+
+    &.sidebar-hidden {
+      display: none;
+    }
+  }
+
+  .sidebar-toggler {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    bottom: -1px;
+    width: 14px;
+    height: 16px;
+    transform: translateY(100%);
+    border: 2px solid $gray-700;
+    border-radius: $border-radius-base;
+    background-color: $gray-200;
+    background-position: center;
+    line-height: 1;
+    user-select: none;
+
+    @media print {
+      display: none;
+    }
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: $gray-300;
+    }
+
+    // Default icon: "open sidebar" (points toward content)
+    @if $sidebar-position == "left" {
+      left: 0;
+      background-image: inline-svg("chevron-right.svg", (path: (fill: $gray-700)));
+
+      @if not $fixed-layout {
+        border-left: 0;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    } @else {
+      right: 0;
+      background-image: inline-svg("chevron-left.svg", (path: (fill: $gray-700)));
+
+      @if not $fixed-layout {
+        border-right: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+
+    // When sidebar is open, icon points "close sidebar"
+    &.sidebar-shown {
+      @if $sidebar-position == "left" {
+        background-image: inline-svg("chevron-left.svg", (path: (fill: $gray-700)));
+      } @else {
+        background-image: inline-svg("chevron-right.svg", (path: (fill: $gray-700)));
+      }
+    }
+  }
+} @else {
+  .sidebar-toggler {
+    display: none;
+  }
+}

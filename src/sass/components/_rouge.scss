@@ -1,0 +1,320 @@
+.syntaxhl {
+  color: $ctp-text;
+
+  .hll {
+    background-color: mix($ctp-yellow, $ctp-base, 15%);
+  }
+
+  // Comment
+  .c {
+    color: $ctp-overlay1;
+  }
+
+  // Keyword
+  .k {
+    color: $ctp-mauve;
+  }
+
+  // Comment.Hashbang
+  .ch {
+    color: $ctp-overlay1;
+  }
+
+  // Comment.Multiline
+  .cm {
+    color: $ctp-overlay1;
+  }
+
+  // Comment.Preproc
+  .cp {
+    color: $ctp-pink;
+  }
+
+  // Comment.PreprocFile
+  .cpf {
+    color: $ctp-green;
+  }
+
+  // Comment.Single
+  .c1 {
+    color: $ctp-overlay1;
+  }
+
+  // Comment.Special
+  .cs {
+    color: $ctp-overlay1;
+  }
+
+  // Generic.Deleted
+  .gd {
+    background-color: rgba($ctp-red, .15);
+    color: $ctp-red;
+  }
+
+  // Generic.Heading
+  .gh {
+    color: $ctp-blue;
+  }
+
+  // Generic.Inserted
+  .gi {
+    background-color: rgba($ctp-green, .15);
+    color: $ctp-green;
+  }
+
+  // Generic.Strong
+  .gs {
+    font-weight: bold;
+  }
+
+  // Generic.Subheading
+  .gu {
+    color: $ctp-mauve;
+    font-weight: bold;
+  }
+
+  // Generic.Traceback
+  .gt {
+    color: $ctp-red;
+  }
+
+  // Keyword.Constant
+  .kc {
+    color: $ctp-peach;
+  }
+
+  // Keyword.Declaration
+  .kd {
+    color: $ctp-mauve;
+  }
+
+  // Keyword.Namespace
+  .kn {
+    color: $ctp-mauve;
+  }
+
+  // Keyword.Pseudo
+  .kp {
+    color: $ctp-mauve;
+  }
+
+  // Keyword.Reserved
+  .kr {
+    color: $ctp-mauve;
+  }
+
+  // Keyword.Type
+  .kt {
+    color: $ctp-yellow;
+  }
+
+  // Literal.Number
+  .m {
+    color: $ctp-peach;
+  }
+
+  // Literal.String
+  .s {
+    color: $ctp-green;
+  }
+
+  // Name.Attribute
+  .na {
+    color: $ctp-yellow;
+  }
+
+  // Name.Builtin
+  .nb {
+    color: $ctp-blue;
+  }
+
+  // Name.Class
+  .nc {
+    color: $ctp-yellow;
+  }
+
+  // Name.Constant
+  .no {
+    color: $ctp-peach;
+  }
+
+  // Name.Decorator
+  .nd {
+    color: $ctp-blue;
+  }
+
+  // Name.Entity
+  .ni {
+    color: $ctp-peach;
+  }
+
+  // Name.Exception
+  .ne {
+    color: $ctp-maroon;
+  }
+
+  // Name.Function
+  .nf {
+    color: $ctp-blue;
+  }
+
+  // Name.Label
+  .nl {
+    color: $ctp-sapphire;
+  }
+
+  // Name.Namespace
+  .nn {
+    color: $ctp-yellow;
+  }
+
+  // Name.Tag
+  .nt {
+    color: $ctp-blue;
+  }
+
+  // Name.Variable
+  .nv {
+    color: $ctp-red;
+  }
+
+  // Operator
+  .o {
+    color: $ctp-sky;
+  }
+
+  // Operator.Word
+  .ow {
+    color: $ctp-sky;
+  }
+
+  // Text.Whitespace
+  .w {
+    color: $ctp-surface2;
+  }
+
+  // Literal.Number.Bin
+  .mb {
+    color: $ctp-peach;
+  }
+
+  // Literal.Number.Float
+  .mf {
+    color: $ctp-peach;
+  }
+
+  // Literal.Number.Hex
+  .mh {
+    color: $ctp-peach;
+  }
+
+  // Literal.Number.Integer
+  .mi {
+    color: $ctp-peach;
+  }
+
+  // Literal.Number.Oct
+  .mo {
+    color: $ctp-peach;
+  }
+
+  // Literal.String.Affix
+  .sa {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Backtick
+  .sb {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Char
+  .sc {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Delimiter
+  .dl {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Doc
+  .sd {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Double
+  .s2 {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Escape
+  .se {
+    color: $ctp-pink;
+  }
+
+  // Literal.String.Heredoc
+  .sh {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Interpol
+  .si {
+    color: $ctp-peach;
+  }
+
+  // Literal.String.Other
+  .sx {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Regex
+  .sr {
+    color: $ctp-red;
+  }
+
+  // Literal.String.Single
+  .s1 {
+    color: $ctp-green;
+  }
+
+  // Literal.String.Symbol
+  .ss {
+    color: $ctp-flamingo;
+  }
+
+  // Name.Builtin.Pseudo
+  .bp {
+    color: $ctp-blue;
+  }
+
+  // Name.Function.Magic
+  .fm {
+    color: $ctp-blue;
+  }
+
+  // Name.Variable.Class
+  .vc {
+    color: $ctp-red;
+  }
+
+  // Name.Variable.Global
+  .vg {
+    color: $ctp-red;
+  }
+
+  // Name.Variable.Instance
+  .vi {
+    color: $ctp-red;
+  }
+
+  // Name.Variable.Magic
+  .vm {
+    color: $ctp-blue;
+  }
+
+  // Literal.Number.Integer.Long
+  .il {
+    color: $ctp-peach;
+  }
+}

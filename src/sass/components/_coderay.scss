@@ -1,0 +1,363 @@
+//
+// Syntax highlight - CodeRay (Catppuccin Mocha)
+// --------------------------------------------------
+
+.syntaxhl {
+  div {
+    display: inline;
+  }
+
+  .line-numbers {
+    margin: 0 5px 0 0;
+    padding: 2px 4px;
+    background-color: $ctp-surface0;
+    color: $ctp-overlay1;
+  }
+
+  .code pre {
+    overflow: auto;
+  }
+
+  .debug {
+    // stylelint-disable declaration-no-important
+    background: $ctp-blue !important;
+    color: $ctp-crust !important;
+  }
+
+  .annotation {
+    color: $ctp-blue;
+  }
+
+  .attribute-name {
+    color: $ctp-yellow;
+  }
+
+  .attribute-value {
+    color: $ctp-green;
+  }
+
+  .binary {
+    color: $ctp-mauve;
+  }
+
+  .char {
+    color: $ctp-teal;
+
+    .content {
+      color: $ctp-teal;
+    }
+
+    .delimiter {
+      color: $ctp-teal;
+    }
+  }
+
+  .class {
+    color: $ctp-yellow;
+    font-weight: $font-weight-bold;
+  }
+
+  .class-variable {
+    color: $ctp-flamingo;
+  }
+
+  .color {
+    color: $ctp-peach;
+  }
+
+  .comment {
+    color: $ctp-overlay1;
+
+    .char,
+    .delimiter {
+      color: $ctp-overlay1;
+    }
+  }
+
+  .complex {
+    color: $ctp-mauve;
+  }
+
+  .constant {
+    color: $ctp-peach;
+  }
+
+  .decorator {
+    color: $ctp-blue;
+  }
+
+  .definition {
+    color: $ctp-blue;
+    font-weight: $font-weight-bold;
+  }
+
+  .delimiter {
+    color: $ctp-overlay2;
+  }
+
+  .directive {
+    color: $ctp-blue;
+    font-weight: $font-weight-bold;
+  }
+
+  .doc {
+    color: $ctp-overlay1;
+  }
+
+  .doc-string {
+    color: $ctp-green;
+    font-weight: $font-weight-bold;
+  }
+
+  .doctype {
+    color: $ctp-blue;
+  }
+
+  .entity {
+    color: $ctp-red;
+    font-weight: $font-weight-bold;
+  }
+
+  .error {
+    background-color: mix($ctp-red, $ctp-base, 20%);
+    color: $ctp-red;
+  }
+
+  .escape {
+    color: $ctp-pink;
+  }
+
+  .exception {
+    color: $ctp-maroon;
+    font-weight: $font-weight-bold;
+  }
+
+  .float {
+    color: $ctp-peach;
+  }
+
+  .function {
+    color: $ctp-blue;
+    font-weight: $font-weight-bold;
+  }
+
+  .global-variable {
+    color: $ctp-red;
+  }
+
+  .hex {
+    color: $ctp-peach;
+  }
+
+  .imaginary {
+    color: $ctp-peach;
+  }
+
+  .include {
+    color: $ctp-mauve;
+    font-weight: $font-weight-bold;
+  }
+
+  .inline {
+    background-color: rgba($ctp-surface2, .3);
+    color: $ctp-text;
+  }
+
+  .inline-delimiter {
+    color: $ctp-overlay2;
+    font-weight: $font-weight-bold;
+  }
+
+  .instance-variable {
+    color: $ctp-red;
+  }
+
+  .integer {
+    color: $ctp-peach;
+  }
+
+  .key {
+    color: $ctp-blue;
+
+    .char {
+      color: $ctp-sapphire;
+    }
+
+    .delimiter {
+      color: $ctp-sapphire;
+    }
+  }
+
+  .keyword {
+    color: $ctp-mauve;
+    font-weight: $font-weight-bold;
+  }
+
+  .label {
+    color: $ctp-sapphire;
+    font-weight: $font-weight-bold;
+  }
+
+  .local-variable {
+    color: $ctp-flamingo;
+  }
+
+  .namespace {
+    color: $ctp-yellow;
+    font-weight: $font-weight-bold;
+  }
+
+  .octal {
+    color: $ctp-peach;
+  }
+
+  .predefined {
+    color: $ctp-red;
+  }
+
+  .predefined-constant {
+    color: $ctp-peach;
+  }
+
+  .predefined-type {
+    color: $ctp-yellow;
+    font-weight: $font-weight-bold;
+  }
+
+  .preprocessor {
+    color: $ctp-pink;
+  }
+
+  .pseudo-class {
+    color: $ctp-teal;
+    font-weight: $font-weight-bold;
+  }
+
+  .regexp {
+    background-color: rgba($ctp-red, .08);
+
+    .content {
+      color: $ctp-red;
+    }
+
+    .delimiter {
+      color: $ctp-maroon;
+    }
+
+    .modifier {
+      color: $ctp-pink;
+    }
+  }
+
+  .reserved {
+    color: $ctp-mauve;
+    font-weight: $font-weight-bold;
+  }
+
+  .shell {
+    background-color: rgba($ctp-green, .08);
+
+    .content {
+      color: $ctp-green;
+    }
+
+    .delimiter {
+      color: $ctp-teal;
+    }
+  }
+
+  .string {
+    .char,
+    .content,
+    .delimiter,
+    .modifier {
+      color: $ctp-green;
+    }
+  }
+
+  .symbol {
+    color: $ctp-flamingo;
+
+    .content,
+    .delimiter {
+      color: $ctp-flamingo;
+    }
+  }
+
+  .tag {
+    color: $ctp-blue;
+  }
+
+  .type {
+    color: $ctp-yellow;
+    font-weight: $font-weight-bold;
+  }
+
+  .value {
+    color: $ctp-peach;
+  }
+
+  .variable {
+    color: $ctp-red;
+  }
+
+  .insert {
+    background: rgba($ctp-green, .15);
+
+    .insert {
+      background: transparent;
+      color: $ctp-green;
+      font-weight: $font-weight-bold;
+    }
+
+    .eyecatcher {
+      margin: -1px;
+      border: 1px solid rgba($ctp-green, .4);
+      border-top: 0 none;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
+      background-color: rgba($ctp-green, .15);
+    }
+  }
+
+  .delete {
+    background: rgba($ctp-red, .15);
+
+    .delete {
+      background: transparent;
+      color: $ctp-red;
+      font-weight: $font-weight-bold;
+    }
+
+    .eyecatcher {
+      margin: -1px;
+      border: 1px solid rgba($ctp-red, .4);
+      border-bottom: 0 none;
+      border-top-left-radius: 5px;
+      border-top-right-radius: 5px;
+      background-color: rgba($ctp-red, .15);
+    }
+  }
+
+  .change {
+    background: mix($ctp-blue, $ctp-base, 15%);
+    color: $ctp-blue;
+
+    .change {
+      color: $ctp-sapphire;
+    }
+  }
+
+  .head {
+    background: mix($ctp-mauve, $ctp-base, 15%);
+    color: $ctp-mauve;
+
+    .head {
+      color: $ctp-pink;
+    }
+
+    .filename {
+      color: $ctp-text;
+    }
+  }
+}

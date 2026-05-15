@@ -1,0 +1,890 @@
+@use "sass:math";
+
+//
+// Variables — Catppuccin Mocha Dark Theme
+// --------------------------------------------------
+
+// stylelint-disable indentation
+
+//== Catppuccin Mocha Palette
+//
+
+$ctp-rosewater:                 #f5e0dc;
+$ctp-flamingo:                  #f2cdcd;
+$ctp-pink:                      #f5c2e7;
+$ctp-mauve:                     #cba6f7;
+$ctp-red:                       #f38ba8;
+$ctp-maroon:                    #eba0ac;
+$ctp-peach:                     #fab387;
+$ctp-yellow:                    #f9e2af;
+$ctp-green:                     #a6e3a1;
+$ctp-teal:                      #94e2d5;
+$ctp-sky:                       #89dceb;
+$ctp-sapphire:                  #74c7ec;
+$ctp-blue:                      #89b4fa;
+$ctp-lavender:                  #b4befe;
+$ctp-text:                      #cdd6f4;
+$ctp-subtext1:                  #bac2de;
+$ctp-subtext0:                  #a6adc8;
+$ctp-overlay2:                  #9399b2;
+$ctp-overlay1:                  #7f849c;
+$ctp-overlay0:                  #6c7086;
+$ctp-surface2:                  #585b70;
+$ctp-surface1:                  #45475a;
+$ctp-surface0:                  #313244;
+$ctp-base:                      #1e1e2e;
+$ctp-mantle:                    #181825;
+$ctp-crust:                     #11111b;
+
+
+//== Some key attributes
+//
+
+$fixed-layout:                  false !default;
+$css-grid-layout:               false !default;
+$flexbox-layout:                true !default;
+$sidebar-position:              left !default;
+$clean-issues:                  true !default;
+$color-trackers:                true !default;
+$color-status:                  true !default;
+$color-priorities:              false !default;
+$priority-icon:                 true !default;
+$use-gravatars:                 true !default;
+$use-logo:                      false !default;
+$use-retina-logo:               false !default;
+$use-project-tiles:             false !default;
+$issue-subject-large:           true !default;
+$enable-sidebar-toggler:        true !default;
+$wiki-page-more-vertical-space: true !default;
+$top-menu-collapse:             false !default;
+$agile-board-customize:         true !default;
+
+
+//== Colors
+//
+
+$blue:                          $ctp-blue !default;
+$indigo:                        $ctp-lavender !default;
+$purple:                        $ctp-mauve !default;
+$pink:                          $ctp-pink !default;
+$red:                           $ctp-red !default;
+$orange:                        $ctp-peach !default;
+$yellow:                        $ctp-yellow !default;
+$green:                         $ctp-green !default;
+$teal:                          $ctp-teal !default;
+
+$white:                         #fff !default;
+$black:                         #000 !default;
+
+$gray:                          $ctp-overlay0 !default;
+
+$shade-map: (
+  50:                           87.5%,
+  100:                          80%,
+  200:                          65%,
+  300:                          40%,
+  400:                          20%,
+  500:                          0%,
+  600:                          20%,
+  700:                          40%,
+  800:                          65%,
+  900:                          80%,
+  950:                          87.5%
+) !default;
+
+// Dark theme shade function: inverted from original
+// <500 mixes toward dark (crust), >=600 mixes toward light (text)
+@function shade($color, $shade: 500) {
+  $mixer: if($shade < 500, $ctp-crust, $ctp-text);
+  $saturation: if($shade < 500, 0, math.div($shade - 500, 20));
+  @return saturate(mix($mixer, $color, map-get($shade-map, $shade)), $saturation);
+}
+
+// Gray scale: mapped directly to Catppuccin surface/overlay/text scale
+$gray-50:                       $ctp-surface0 !default;
+$gray-100:                      $ctp-surface0 !default;
+$gray-200:                      $ctp-surface1 !default;
+$gray-300:                      $ctp-surface1 !default;
+$gray-400:                      $ctp-surface2 !default;
+$gray-500:                      $ctp-overlay0 !default;
+$gray-600:                      $ctp-overlay1 !default;
+$gray-700:                      $ctp-overlay2 !default;
+$gray-800:                      $ctp-subtext0 !default;
+$gray-900:                      $ctp-subtext1 !default;
+$gray-950:                      $ctp-text !default;
+
+$brand-primary:                 $ctp-mauve !default;
+$brand-text:                    $ctp-crust !default;
+$brand-accent:                  $ctp-lavender !default;
+
+$brand-success:                 $green !default;
+$brand-info:                    $blue !default;
+$brand-warning:                 $orange !default;
+$brand-danger:                  $red !default;
+
+$state-success:                 mix($ctp-green, $ctp-base, 20%) !default;
+$state-info:                    mix($ctp-blue, $ctp-base, 20%) !default;
+$state-warning:                 mix($ctp-yellow, $ctp-base, 20%) !default;
+$state-danger:                  mix($ctp-red, $ctp-base, 20%) !default;
+
+
+//== Scaffolding
+//
+
+$body-bg:                       $ctp-base !default;
+$text-color:                    $ctp-subtext1 !default;
+
+$link-color:                    $ctp-blue !default;
+$link-hover-color:              $ctp-sapphire !default;
+$link-hover-decoration:         underline !default;
+$link-closed-decoration:        line-through !default;
+$link-color-issue-closed:       $ctp-overlay1 !default;
+$link-color-project-closed:     $ctp-overlay1 !default;
+$link-color-user-locked:        $ctp-overlay1 !default;
+
+
+//== Typography
+//
+
+$font-family-sans-serif:        "Nanum Gothic",
+                                system-ui,
+                                /* macOS 10.11-10.12 */ -apple-system,
+                                /* Windows 6+ */ Segoe UI,
+                                /* Android 4+ */ Roboto,
+                                /* Ubuntu 10.10+ */ Ubuntu,
+                                /* Gnome 3+ */ Cantarell,
+                                /* KDE Plasma 5+ */ Noto Sans,
+                                /* fallback */ sans-serif,
+                                /* macOS emoji */ "Apple Color Emoji",
+                                /* Windows emoji */ "Segoe UI Emoji",
+                                /* Windows emoji */ "Segoe UI Symbol",
+                                /* Linux emoji */ "Noto Color Emoji" !default;
+
+$font-family-monospace:         "JetBrains Mono",
+                                /* macOS 10.10+ */ Menlo,
+                                /* Windows 6+ */ Consolas,
+                                /* Android 4+ */ Roboto Mono,
+                                /* Ubuntu 10.10+ */ Ubuntu Monospace,
+                                /* KDE Plasma 5+ */ Noto Mono,
+                                /* KDE Plasma 4+ */ Oxygen Mono,
+                                /* Linux/OpenOffice fallback */ Liberation Mono,
+                                /* fallback */ monospace !default;
+
+$font-family-base:              $font-family-sans-serif !default;
+$font-weight-normal:            normal !default;
+$font-weight-semi-bold:         500 !default;
+$font-weight-bold:              600 !default;
+
+$font-size-base:                14px !default;
+$font-size-large:               1.285em !default;
+$font-size-large-px:            18px !default;
+$font-size-small-unitless:      .86 !default;
+$font-size-small:               $font-size-small-unitless * 1em !default;
+$font-size-small-px:            floor($font-size-small-unitless * $font-size-base) !default;
+
+$font-size-h1:                  2.25em !default;
+$font-size-h2:                  1.75em !default;
+$font-size-h3:                  1.5em !default;
+$font-size-h4:                  1.286em !default;
+$font-size-h5:                  1em !default;
+$font-size-h6:                  1em !default;
+
+$line-height-base:              1.428571429 !default; // 20/14
+$line-height-large:             1.33 !default;
+$line-height-computed:          floor(($font-size-base * $line-height-base)) !default; // ~20px
+
+$headings-font-weight:          600 !default;
+$headings-line-height:          1.4 !default;
+$headings-anchor-color:         $ctp-surface2 !default;
+$headings-anchor-color-active:  $ctp-overlay1 !default;
+
+
+//== Wiki
+//
+
+$wiki-text:                     $ctp-text !default;
+$wiki-font-size:                $font-size-base !default;
+$wiki-line-height:              1.6 !default;
+$wiki-preview-bg:               $body-bg !default;
+
+$toc-bg:                        $ctp-surface0 !default;
+$toc-border:                    $ctp-surface1 !default;
+$toc-text:                      $text-color !default;
+$toc-link:                      $link-color !default;
+$toc-link-hover:                $link-hover-color !default;
+$toc-shadow:                    0 2px 8px rgba($black, .25), 0 0 1px rgba($ctp-mauve, .08) !default;
+$toc-active-link:               $ctp-sapphire !default;
+$toc-active-link-hover:         $ctp-sky !default;
+$toc-active-border:             $link-color !default;
+
+
+//== Components
+//
+
+$padding-base-vertical:         6px !default;
+$padding-base-horizontal:       12px !default;
+$padding-large-vertical:        10px !default;
+$padding-large-horizontal:      16px !default;
+$padding-small-vertical:        5px !default;
+$padding-small-horizontal:      10px !default;
+
+$padding-side:                  20px !default;
+$padding-wiki:                  20px !default;
+
+$border-radius-base:            6px !default;
+$border-radius-large:           8px !default;
+$border-radius-small:           4px !default;
+
+$hr-border:                     $ctp-surface1 !default;
+$abbr-border-color:             $ctp-surface2 !default;
+$blockquote-border-color:       $ctp-surface2 !default;
+
+$component-color:               $text-color !default;
+$component-bg:                  $ctp-surface0 !default;
+$component-border:              $ctp-surface1 !default;
+
+$component-active-color:        $ctp-crust !default;
+$component-active-bg:           $brand-primary !default;
+$component-active-border:       $brand-primary !default;
+
+$font-size-list:                .92em !default;
+
+$transition-time:               150ms !default;
+$transition-time-long:          300ms !default;
+
+$collapsible-animation-time:    300ms !default;
+$collapsible-max-height:        10000px !default;
+
+
+//== Tables
+//
+
+$table-cell-padding:            8px !default;
+$table-condensed-cell-padding:  5px !default;
+
+$table-list-header-bg:          $ctp-base !default;
+$table-list-header-border:      0 0 2px !default;
+$table-list-item-border:        0 !default;
+$table-list-color-odd-rows:     true !default;
+$table-list-color-even-rows:    false !default;
+$table-list-highlight-rows:     true !default;
+
+$table-bg:                      $ctp-mantle !default;
+$table-accent-factor:           .3 !default;
+$table-hover-factor:            .5 !default;
+$table-bg-accent:               rgba($ctp-surface1, $table-accent-factor) !default;
+$table-bg-hover:                rgba($ctp-surface1, $table-hover-factor) !default;
+$table-bg-active:               $table-bg-hover !default;
+
+$table-border-color:            $ctp-surface0 !default;
+
+$table-color-odd-factor:        if($table-list-color-odd-rows, $table-accent-factor * .8, $table-accent-factor * .5) !default;
+$table-color-even-factor:       if($table-list-color-even-rows, $table-accent-factor * .8, $table-accent-factor * .5) !default;
+$table-color-hover-factor:      $table-hover-factor * .5 !default;
+$table-color-border-shade:      100 !default;
+
+
+//== Issue statuses
+//
+
+$status-default-bg:             $brand-primary !default;
+$status-default-color:          $ctp-crust !default;
+$status-default-colors-map: (
+  status-1: (
+    background:                 $ctp-blue,
+    color:                      $ctp-crust
+  ),
+  closed: (
+    background:                 $ctp-red,
+    color:                      $ctp-crust
+  )
+) !default;
+$status-custom-colors-map:      () !default;
+$status-colors-map:             map-merge($status-default-colors-map, $status-custom-colors-map);
+
+
+//== Trackers priorities
+//
+
+$priority-icon-size:            14px !default;
+$priority-icon-space:           5px !default;
+$priority-default-icons-map: (
+  lowest: (
+    icon:                       "priority-minor.svg",
+    color:                      $green
+  ),
+  low2: (
+    icon:                       "priority-lowest.svg",
+    color:                      mix($teal, $green)
+  ),
+  low3: (
+    icon:                       "priority-low.svg",
+    color:                      $teal
+  ),
+  default: (
+    icon:                       "priority-medium.svg",
+    color:                      $blue
+  ),
+  high5: (
+    icon:                       "priority-high.svg",
+    color:                      $purple
+  ),
+  high4: (
+    icon:                       "priority-high.svg",
+    color:                      $orange
+  ),
+  high3: (
+    icon:                       "priority-highest.svg",
+    color:                      mix($red, $orange)
+  ),
+  high2: (
+    icon:                       "priority-major.svg",
+    color:                      $red
+  ),
+  highest: (
+    icon:                       "priority-critical.svg",
+    color:                      shade($red, 600)
+  )
+) !default;
+$priority-custom-icons-map:     () !default;
+$priority-icons-map:            map-merge($priority-default-icons-map, $priority-custom-icons-map);
+
+$priority-default-color-map: (
+  lowest: (
+    border:                     shade($green, $table-color-border-shade),
+    background:                 $green,
+    color:                      $text-color,
+    link:                       shade($green, 700),
+  ),
+  low2: (
+    border:                     shade(mix($teal, $green), $table-color-border-shade),
+    background:                 mix($teal, $green),
+    color:                      $text-color,
+    link:                       shade(mix($teal, $green), 700),
+  ),
+  low3: (
+    border:                     shade($teal, $table-color-border-shade),
+    background:                 $teal,
+    color:                      $text-color,
+    link:                       shade($teal, 700),
+  ),
+  default: (
+    border:                     shade($blue, $table-color-border-shade),
+    background:                 $blue,
+    color:                      $text-color,
+    link:                       shade($blue, 700),
+  ),
+  high5: (
+    border:                     shade($purple, $table-color-border-shade),
+    background:                 $purple,
+    color:                      $text-color,
+    link:                       shade($purple, 700),
+  ),
+  high4: (
+    border:                     shade($orange, $table-color-border-shade),
+    background:                 $orange,
+    color:                      $text-color,
+    link:                       shade($orange, 700),
+  ),
+  high3: (
+    border:                     shade(mix($red, $orange), $table-color-border-shade),
+    background:                 mix($red, $orange),
+    color:                      $text-color,
+    link:                       shade(mix($red, $orange), 700),
+  ),
+  high2: (
+    border:                     shade($red, $table-color-border-shade),
+    background:                 $red,
+    color:                      $text-color,
+    link:                       shade($red, 700),
+  ),
+  highest: (
+    border:                     shade($red, $table-color-border-shade),
+    background:                 $red,
+    color:                      $text-color,
+    link:                       shade($red, 700),
+  )
+) !default;
+$priority-custom-color-map:     () !default;
+$priority-color-map:            map-merge($priority-default-color-map, $priority-custom-color-map);
+
+
+//== Trackers links
+//
+
+$tracker-inline-padding:        1px 5px !default;
+$tracker-list-padding:          0 6px !default;
+
+$tracker-default-bg:            $ctp-overlay2 !default;
+$tracker-default-text:          $ctp-crust !default;
+
+$tracker-default-colors-map: (
+  1: (
+    background:                 $red,
+    color:                      $ctp-crust
+  ),
+  2: (
+    background:                 $blue,
+    color:                      $ctp-crust
+  ),
+  3: (
+    background:                 $green,
+    color:                      $ctp-crust
+  ),
+  4: (
+    background:                 $purple,
+    color:                      $ctp-crust
+  ),
+  5: (
+    background:                 $orange,
+    color:                      $ctp-crust
+  ),
+  6: (
+    background:                 $teal,
+    color:                      $ctp-crust
+  ),
+  7: (
+    background:                 $indigo,
+    color:                      $ctp-crust
+  )
+) !default;
+$tracker-custom-colors-map:     () !default;
+$tracker-colors-map:            map-merge($tracker-default-colors-map, $tracker-custom-colors-map);
+
+
+//== Diffs
+//
+
+$diff-out-bg:                   mix($ctp-red, $ctp-base, 20%) !default;
+$diff-out-bg-light:             rgba($ctp-red, .1) !default;
+
+$diff-in-bg:                    mix($ctp-green, $ctp-base, 20%) !default;
+$diff-in-bg-light:              rgba($ctp-green, .1) !default;
+
+
+//== Journal changes
+//
+
+$journal-old-value-color:       $ctp-peach !default;
+$journal-old-value-bg:          mix($ctp-peach, $ctp-base, 12%) !default;
+$journal-new-value-color:       $ctp-green !default;
+$journal-new-value-bg:          mix($ctp-green, $ctp-base, 12%) !default;
+
+
+//== Changesets
+//
+
+$changeset-added-color:         $green !default;
+$changeset-modified-color:      $orange !default;
+$changeset-copied-color:        $purple !default;
+$changeset-renamed-color:       $blue !default;
+$changeset-deleted-color:       $red !default;
+
+
+//== Buttons
+//
+
+$btn-font-weight:               normal !default;
+$btn-padding-vertical:          3px !default;
+$btn-padding-horizontal:        12px !default;
+$btn-padding-horizontal-small:  8px !default;
+
+$btn-link-color:                $link-color !default;
+$btn-link-bg:                   $body-bg !default;
+$btn-link-border:               $body-bg !default;
+
+$btn-default-color:             $ctp-subtext1 !default;
+$btn-default-bg:                $ctp-surface0 !default;
+$btn-default-border:            $ctp-surface2 !default;
+$btn-default-icon-color:        $ctp-overlay2 !default;
+
+$btn-primary-color:             $ctp-crust !default;
+$btn-primary-bg:                $ctp-blue !default;
+$btn-primary-border:            $btn-primary-bg !default;
+
+$btn-success-color:             $ctp-crust !default;
+$btn-success-bg:                $ctp-green !default;
+$btn-success-border:            $btn-success-bg !default;
+
+
+//== Action icons
+//
+
+$icon-width:                    20px !default;
+$icon-opacity:                  .7 !default;
+$icon-hover-opacity:            1 !default;
+$icon-color-map: (
+  default: (
+    normal:                     $ctp-blue,
+    hover:                      $ctp-sapphire
+  ),
+  success: (
+    normal:                     $ctp-green,
+    hover:                      $ctp-teal
+  ),
+  danger: (
+    normal:                     $ctp-red,
+    hover:                      $ctp-maroon
+  )
+) !default;
+
+
+//== Highlights
+//
+
+$highlight-bg:                  mix($ctp-yellow, $ctp-base, 18%) !default;
+$highlight-border:              mix($ctp-yellow, $ctp-surface2, 40%) !default;
+$highlight-text:                $ctp-yellow !default;
+$highlight-link:                mix($yellow, $link-color) !default;
+
+
+//== Forms
+//
+
+$input-bg:                      $ctp-surface0 !default;
+$input-bg-disabled:             $ctp-mantle !default;
+
+$input-color:                   $ctp-text !default;
+$input-border:                  $ctp-surface2 !default;
+
+$input-border-radius:           $border-radius-small !default;
+$input-border-radius-large:     $border-radius-large !default;
+
+$input-border-focus:            $ctp-mauve !default;
+$input-border-focus-alpha:      .6 !default;
+$input-shadow-focus-alpha:      .2 !default;
+$input-color-placeholder:       $ctp-overlay1 !default;
+
+$input-padding-vertical:        $btn-padding-vertical !default;
+$input-padding-horizontal:      8px !default;
+
+$input-height-base:             ($line-height-computed + ($input-padding-vertical * 2) + 2) !default;
+
+$label-width:                   160px !default;
+$label-wide-width:              280px !default;
+$label-space:                   10px !default;
+
+$legend-color:                  $ctp-text !default;
+$legend-border-color:           $ctp-surface1 !default;
+
+$check-input-gutter:            18px !default;
+$check-input-margin-vertical:   3px !default;
+$check-input-margin-btn-v:      7px !default;
+$check-input-margin-horizontal: 8px !default;
+
+$check-list-max-height:         20 * $line-height-computed;
+$check-list-offset-top:         $input-padding-vertical + 1px;
+
+//== Top
+//
+
+$top-menu-bg:                   $ctp-crust !default;
+$top-menu-text:                 $ctp-subtext0 !default;
+$top-menu-link:                 $ctp-subtext0 !default;
+$top-menu-link-hover:           $ctp-text !default;
+
+$header-bg:                     $ctp-mantle !default;
+$header-text:                   $ctp-text !default;
+$header-link:                   $ctp-text !default;
+$header-root:                   $ctp-mauve !default;
+$header-padding-vertical:       10px !default;
+$header-padding-horizontal:     $padding-side !default;
+$header-title-size:             $font-size-h3 !default;
+$header-title-line-height:      $line-height-computed * 1.5 !default;
+
+$responsive-header-height:      54px !default;
+
+$flyout-menu-bg:                $ctp-crust !default;
+$flyout-menu-text:              $ctp-text !default;
+$flyout-menu-link:              $ctp-text !default;
+$flyout-menu-link-active-bg:    $ctp-surface0 !default;
+$flyout-menu-link-active:       $ctp-text !default;
+$flyout-menu-header-bg:         $ctp-crust !default;
+$flyout-menu-header-border:     $ctp-surface0 !default;
+$flyout-menu-header-text:       $ctp-text !default;
+
+$quick-search-width:            200px !default;
+$quick-search-border:           $ctp-surface1 !default;
+$quick-search-border-focus:     $ctp-mauve !default;
+$quick-search-box-width:        300px !default;
+$quick-search-dropdown-bg:      $ctp-surface0 !default;
+$quick-search-dropdown-border:  $ctp-surface1 !default;
+
+$logo-image-width:              60px !default;
+$logo-image-height:             40px !default;
+$logo-position-horizontal:      $header-padding-vertical !default;
+$logo-position-vertical:        center !default;
+$logo-space:                    floor($header-padding-vertical * .5) !default;
+
+$main-menu-bg:                  $ctp-base !default;
+$main-menu-bg-hover:            $ctp-surface0 !default;
+$main-menu-bg-active:           transparent !default;
+$main-menu-link:                $ctp-subtext1 !default;
+$main-menu-link-active:         $ctp-text !default;
+$main-menu-border:              $ctp-surface1 !default;
+$main-menu-shadow-hover:        $ctp-overlay0 !default;
+$main-menu-shadow-width:        3px !default;
+$main-menu-shadow-active:       $ctp-mauve !default;
+$main-menu-padding-vertical:    $padding-large-vertical !default;
+$main-menu-padding-horizontal:  5px !default;
+$main-menu-dropdown-bg:         $ctp-surface0;
+
+
+//== Pagination
+//
+
+$pagination-padding-vertical:   $btn-padding-vertical !default;
+$pagination-padding-horizontal: 10px !default;
+
+$pagination-color:              $ctp-subtext1 !default;
+$pagination-bg:                 $ctp-surface0 !default;
+$pagination-border:             $ctp-surface0 !default;
+
+$pagination-hover-color:        $ctp-text !default;
+$pagination-hover-bg:           $ctp-surface1 !default;
+$pagination-hover-border:       $ctp-surface1 !default;
+
+$pagination-active-color:       $ctp-crust !default;
+$pagination-active-bg:          $ctp-mauve !default;
+$pagination-active-border:      $ctp-mauve !default;
+
+$pagination-inactive-color:     $ctp-overlay0 !default;
+$pagination-inactive-bg:        $ctp-mantle !default;
+$pagination-inactive-border:    $ctp-surface0 !default;
+
+
+//== Tabs
+//
+
+$tab-padding-vertical:          5px !default;
+$tab-padding-horizontal:        8px !default;
+$tab-border:                    $ctp-surface2 !default;
+$tab-hover-bg:                  $ctp-surface0 !default;
+$tab-hover-text:                $ctp-text !default;
+$tab-hover-border:              $tab-hover-bg !default;
+$tab-active-bg:                 $body-bg !default;
+$tab-active-text:               $ctp-text !default;
+$tab-active-border:             $tab-border !default;
+
+
+//== Content and sidebar
+//
+
+$sidebar-width:                 270px !default;
+$sidebar-padding-vertical:      $padding-base-vertical !default;
+$sidebar-padding-horizontal:    $padding-side !default;
+$sidebar-width-computed:        $sidebar-width - ($sidebar-padding-horizontal * 2) - 1px !default;
+$sidebar-link-hover-bg:         $ctp-surface1 !default;
+$sidebar-link-hover-text:       $ctp-text !default;
+$sidebar-link-active-bg:        $body-bg !default;
+$sidebar-link-active-border:    $ctp-surface2 !default;
+$sidebar-link-active-side:      $ctp-mauve !default;
+$sidebar-link-active-text:      $ctp-text !default;
+
+
+//== Flash messages (alerts)
+//
+
+$flash-success-bg:              mix($ctp-green, $ctp-base, 18%) !default;
+$flash-success-border:          mix($ctp-green, $ctp-surface2, 40%) !default;
+$flash-success-text:            $ctp-green !default;
+$flash-success-link:            $ctp-teal !default;
+
+$flash-info-bg:                 mix($ctp-blue, $ctp-base, 18%) !default;
+$flash-info-border:             mix($ctp-blue, $ctp-surface2, 40%) !default;
+$flash-info-text:               $ctp-blue !default;
+$flash-info-link:               $ctp-sapphire !default;
+
+$flash-warning-bg:              mix($ctp-yellow, $ctp-base, 18%) !default;
+$flash-warning-border:          mix($ctp-yellow, $ctp-surface2, 40%) !default;
+$flash-warning-text:            $ctp-yellow !default;
+$flash-warning-link:            $ctp-peach !default;
+
+$flash-error-bg:                mix($ctp-red, $ctp-base, 22%) !default;
+$flash-error-border:            mix($ctp-red, $ctp-surface2, 40%) !default;
+$flash-error-text:              $ctp-red !default;
+$flash-error-link:              $ctp-maroon !default;
+
+
+//== Progress bars
+//
+
+$progress-height:               8px !default;
+$progress-bg:                   $ctp-surface1 !default;
+$progress-bar-bg:               $brand-primary !default;
+$progress-bar-success-bg:       $brand-success !default;
+$progress-bar-danger-bg:        $brand-danger !default;
+$progress-bar-info-bg:          $brand-info !default;
+
+
+//== Panels
+//
+
+$panel-body-padding-vertical:   15px !default;
+$panel-body-padding-horizontal: 15px !default;
+$panel-body-padding:            $panel-body-padding-vertical $panel-body-padding-horizontal !default;
+$panel-color:                   $text-color !default;
+$panel-bg:                      $ctp-mantle !default;
+$panel-border:                  $ctp-surface1 !default;
+$panel-border-radius:           $border-radius-base !default;
+$panel-shadow:                  0 2px 4px rgba($black, .2), 0 8px 16px rgba($black, .15), 0 0 1px rgba($ctp-mauve, .1) !default;
+
+
+//== Tooltips
+//
+
+$tooltip-bg:                    $ctp-surface0 !default;
+$tooltip-border-width:          1px !default;
+$tooltip-border:                $ctp-surface2 !default;
+$tooltip-text:                  $ctp-text !default;
+$tooltip-link:                  $link-color !default;
+
+
+//== Issue
+//
+
+$issue-bg:                      $ctp-surface0 !default;
+$issue-border:                  $ctp-surface2 !default;
+$issue-text:                    $text-color !default;
+
+$issue-padding:                 15px !default;
+$issue-gravatar-size:           50px !default;
+$issue-heading-size:            1.75 !default;
+
+$issue-attribute-padding-v:     3px !default;
+$issue-attribute-padding-h:     5px !default;
+
+
+//== Speech "bubbles"
+//
+
+$bubble-bg:                     $issue-bg !default;
+$bubble-border:                 $issue-border !default;
+$bubble-text:                   $issue-text !default;
+$bubble-gravatar-size:          24px !default;
+$bubble-gravatar-space:         12px !default;
+$bubble-padding-vertical:       8px !default;
+$bubble-padding-horizontal:     12px !default;
+$bubble-target-border:          $ctp-mauve !default;
+$bubble-target-shadow-alpha:    .2 !default;
+
+
+//== Badges
+//
+
+$badge-space:                   2px !default;
+$badge-padding-v:               0 !default;
+$badge-padding-h:               5px !default;
+$badge-border-radius:           10px !default;
+$badge-font-size:               $font-size-small !default;
+$badge-font-weight:             $font-weight-bold !default;
+
+
+//== Media queries breakpoints
+//
+
+$screen-xs:                     480px !default;
+$screen-xs-min:                 $screen-xs !default;
+
+$screen-sm:                     768px !default;
+$screen-sm-min:                 $screen-sm !default;
+
+$screen-md:                     992px !default;
+$screen-md-min:                 $screen-md !default;
+
+$screen-lg:                     1200px !default;
+$screen-lg-min:                 $screen-lg !default;
+
+$screen-xs-max:                 ($screen-sm-min - 1) !default;
+$screen-sm-max:                 ($screen-md-min - 1) !default;
+$screen-md-max:                 ($screen-lg-min - 1) !default;
+
+$redmine-responsive-max:        899px !default;
+$redmine-responsive-min:        900px !default;
+
+$top-menu-collapse-breakpoint:  $screen-lg-min !default;
+
+
+//== Login form
+//
+
+$login-form-width:              24em !default;
+$login-form-label-width:        8em !default;
+$login-form-box-breakpoint:     $screen-xs-min !default;
+$login-form-adjustments-map: (
+  -2: da en en-GB ko pl tr uk,
+  1: fr hr nl sr-YU sv,
+  2: el eu lt pt sk sr th
+) !default;
+
+
+//== Content widths
+//
+
+$width-sm:                      $screen-sm - ($padding-side * 2) !default;
+$width-md:                      $screen-md - ($padding-side * 2) !default;
+$width-lg:                      $screen-lg - ($padding-side * 2) !default;
+
+
+//== Redmine Agile plugin
+// https://www.redmineup.com/pages/plugins/agile
+//
+
+$agile-board-background:        $ctp-mantle !default;
+$agile-issue-card-margin:       8px 10px !default;
+$agile-issue-card-padding:      7px !default;
+$agile-issue-card-border:       $ctp-surface2;
+$agile-issue-card-border-width: 0 0 0 5px;
+$agile-issue-card-border-radius: $border-radius-large !default;
+$agile-issue-card-background:   $ctp-surface0 !default;
+$agile-issue-card-color:        $text-color !default;
+$agile-issue-card-closed-background: $ctp-mantle !default;
+$agile-issue-card-default-color-map: (
+  bk-green: (
+    border: $green,
+    background: mix($ctp-green, $ctp-surface0, 25%),
+    link: $ctp-green,
+  ),
+  bk-blue: (
+    border: $blue,
+    background: mix($ctp-blue, $ctp-surface0, 25%),
+    link: $ctp-blue,
+  ),
+  bk-turquoise: (
+    border: $teal,
+    background: mix($ctp-teal, $ctp-surface0, 25%),
+    link: $ctp-teal,
+  ),
+  bk-lightgreen: (
+    border: $ctp-teal,
+    background: mix($ctp-teal, $ctp-surface0, 20%),
+    link: $ctp-teal,
+  ),
+  bk-yellow: (
+    border: $yellow,
+    background: mix($ctp-yellow, $ctp-surface0, 20%),
+    link: $ctp-yellow,
+  ),
+  bk-orange: (
+    border: $orange,
+    background: mix($ctp-peach, $ctp-surface0, 25%),
+    link: $ctp-peach,
+  ),
+  bk-red: (
+    border: $red,
+    background: mix($ctp-red, $ctp-surface0, 25%),
+    link: $ctp-red,
+  ),
+  bk-purple: (
+    border: $purple,
+    background: mix($ctp-mauve, $ctp-surface0, 25%),
+    link: $ctp-mauve,
+  ),
+  bk-gray: (
+    border: $ctp-overlay0,
+    background: $ctp-surface1,
+    link: $link-color,
+  ),
+) !default;
+$agile-issue-card-custom-color-map: () !default;
+$agile-issue-card-color-map:    map-merge($agile-issue-card-default-color-map, $agile-issue-card-custom-color-map);

@@ -1,0 +1,182 @@
+//
+// Global design enhancements — Catppuccin Mocha
+// --------------------------------------------------
+
+// Google Fonts import
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+// Nanum Gothic local font
+@font-face {
+  font-family: "Nanum Gothic";
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/NanumGothicLight.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nanum Gothic";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/NanumGothic.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nanum Gothic";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/NanumGothicBold.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nanum Gothic";
+  font-style: normal;
+  font-weight: 800;
+  src: url("../fonts/NanumGothicExtraBold.ttf") format("truetype");
+  font-display: swap;
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: $ctp-mantle;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid $ctp-mantle;
+  border-radius: 10px;
+  background-color: $ctp-surface2;
+
+  &:hover {
+    background-color: $ctp-overlay0;
+  }
+}
+
+// Firefox scrollbar
+* {
+  scrollbar-width: thin;
+  scrollbar-color: $ctp-surface2 $ctp-mantle;
+}
+
+// Custom text selection
+::selection {
+  background-color: rgba($ctp-mauve, .25);
+  color: $ctp-text;
+}
+
+// Smooth focus ring for all interactive elements
+:focus-visible {
+  outline: 2px solid rgba($ctp-mauve, .6);
+  outline-offset: 2px;
+}
+
+// Subtle background texture on body
+body {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba($ctp-mauve, .03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba($ctp-blue, .03) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+// Code blocks refinement
+pre {
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid $ctp-surface1;
+  border-radius: $border-radius-large;
+  background-color: $ctp-mantle;
+
+  code {
+    padding: 0;
+    border: 0 none;
+    border-radius: 0;
+    background: transparent;
+  }
+}
+
+code {
+  padding: 2px 6px;
+  border: 1px solid $ctp-surface1;
+  border-radius: $border-radius-small;
+  background-color: $ctp-mantle;
+  color: $ctp-rosewater;
+  font-size: .92em;
+}
+
+// Gravatar images refinement
+img.gravatar {
+  transition: border-color $transition-time;
+  border: 2px solid $ctp-surface1;
+  border-radius: 50%;
+
+  a:hover & {
+    border-color: $ctp-mauve;
+  }
+}
+
+// Horizontal rule refinement
+hr {
+  border-image: linear-gradient(
+    to right,
+    transparent,
+    $ctp-surface2,
+    transparent
+  ) 1;
+}
+
+// Box/panel refinement
+.box {
+  transition: border-color $transition-time-long;
+  border: 1px solid $ctp-surface1;
+  border-radius: $border-radius-large;
+
+  &:hover {
+    border-color: $ctp-surface2;
+  }
+}
+
+// Project tiles refinement
+.projects-list {
+  a.project {
+    transition:
+      transform $transition-time-long ease,
+      box-shadow $transition-time-long ease,
+      border-color $transition-time-long ease;
+    border-radius: $border-radius-large;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 4px 12px rgba($black, .2),
+        0 0 1px rgba($ctp-mauve, .15);
+    }
+  }
+}
+
+// Context menu refinement
+#context-menu {
+  overflow: hidden;
+  border: 1px solid $ctp-surface1;
+  border-radius: $border-radius-large;
+  background-color: $ctp-surface0;
+  box-shadow: 0 8px 24px rgba($black, .35), 0 0 1px rgba($ctp-mauve, .1);
+
+  li a {
+    transition: background-color $transition-time;
+
+    &:hover {
+      background-color: $ctp-surface1;
+    }
+  }
+}
